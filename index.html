@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cassio Girard - Especialista em Automações, RPA e IA">
+    <title>Cassio Girard - Automações, RPA & IA</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #3b82f6;
+            --secondary: #60a5fa;
+            --accent: #2563eb;
+            --dark: #0f0f0f;
+            --dark-light: #1a1a1a;
+            --section-bg: #2a2a2a;
+            --card-bg: #3a3a3a;
+            --text: #ffffff;
+            --text-muted: #d1d5db;
+            --gradient-1: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+            --gradient-2: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: var(--dark);
+            overflow: hidden;
+        }
+
+        .animated-bg::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -300px;
+            left: -300px;
+            animation: float 20s ease-in-out infinite;
+            filter: blur(60px);
+        }
+
+        .animated-bg::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -250px;
+            right: -250px;
+            animation: float 15s ease-in-out infinite reverse;
+            filter: blur(60px);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        /* Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.4;
+            box-shadow: 0 0 8px var(--primary);
+            animation: particle-float 15s infinite;
+        }
+
+        @keyframes particle-float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header Hero */
+        .hero {
+            min-height: calc(100vh - 70px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding: 80px 0;
+        }
+
+        .hero-content {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4.5em;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--text);
+            text-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
+        }
+
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero .subtitle {
+            font-size: 1.8em;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero .tags {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .tag {
+            padding: 10px 25px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 50px;
+            color: var(--primary);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .tag:hover::before {
+            left: 100%;
+        }
+
+        .tag:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+            border-color: var(--primary);
+        }
+
+        .hero .contact-links {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+        
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-primary:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: rgba(59, 130, 246, 0.15);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+            border-color: var(--secondary);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar-nav {
+            position: fixed;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            background: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 20px 10px;
+            border-radius: 0 20px 20px 0;
+            box-shadow: 4px 0 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 70px;
+            overflow: hidden;
+        }
+        
+        .sidebar-nav.expanded {
+            width: 220px;
+            padding: 20px 15px;
+        }
+
+        .sidebar-nav:hover {
+            background: rgba(26, 26, 26, 0.95);
+            box-shadow: 4px 0 40px rgba(59, 130, 246, 0.3);
+        }
+        
+        .sidebar-toggle {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 12px;
+            color: var(--primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 1.2em;
+        }
+        
+        .sidebar-toggle:hover {
+            background: rgba(59, 130, 246, 0.2);
+            transform: scale(1.1);
+        }
+        
+        .sidebar-toggle-icon {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .sidebar-nav.expanded .sidebar-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .sidebar-nav ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .sidebar-nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.9em;
+            white-space: nowrap;
+        }
+        
+        .sidebar-nav a .text {
+            opacity: 0;
+            width: 0;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .sidebar-nav.expanded a .text {
+            opacity: 1;
+            width: auto;
+        }
+
+        .sidebar-nav a::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 3px;
+            height: 0;
+            background: var(--primary);
+            border-radius: 0 3px 3px 0;
+            transition: height 0.3s ease;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            color: var(--primary);
+            background: rgba(59, 130, 246, 0.1);
+            transform: translateX(5px);
+        }
+
+        .sidebar-nav a:hover::before,
+        .sidebar-nav a.active::before {
+            height: 100%;
+        }
+
+        .sidebar-nav a .icon {
+            font-size: 1.4em;
+            width: 30px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        /* Main content offset for sidebar */
+        main {
+            margin-left: 90px;
+            transition: margin-left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .sidebar-nav.expanded ~ main {
+            margin-left: 240px;
+        }
+
+        /* Sections with Parallax */
+        section {
+            padding: 100px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            background: var(--section-bg);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.05) 0%, transparent 70%);
+            animation: parallax-float 20s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes parallax-float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(30px, 30px) rotate(180deg); }
+        }
+        
+        section:nth-child(even) {
+            background: var(--dark-light);
+        }
+        
+        section:nth-child(even)::before {
+            animation-direction: reverse;
+        }
+
+        section.visible {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+        
+        /* Parallax effect on scroll */
+        section[data-parallax] {
+            will-change: transform;
+        }
+
+        .section-title {
+            font-size: 3em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+            color: var(--text);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.2em;
+            margin-bottom: 60px;
+        }
+
+        /* Asymmetric Grid for Expertise */
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-auto-rows: minmax(300px, auto);
+            gap: 25px;
+            margin-top: 50px;
+        }
+        
+        .expertise-card:nth-child(1) {
+            grid-column: span 7;
+            grid-row: span 1;
+        }
+        
+        .expertise-card:nth-child(2) {
+            grid-column: span 5;
+            grid-row: span 1;
+        }
+        
+        .expertise-card:nth-child(3) {
+            grid-column: span 6;
+            grid-row: span 1;
+        }
+        
+        .expertise-card:nth-child(4) {
+            grid-column: span 6;
+            grid-row: span 1;
+        }
+
+        .expertise-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .expertise-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 0;
+        }
+        
+        .expertise-card:hover::before {
+            opacity: 1;
+        }
+
+        .expertise-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: 1;
+        }
+
+        .expertise-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .expertise-card:hover {
+            transform: translateY(-15px) rotateX(5deg) rotateY(-5deg);
+            border-color: var(--primary);
+            box-shadow: 0 20px 60px rgba(59, 130, 246, 0.4), 
+                           0 0 40px rgba(59, 130, 246, 0.2);
+        }
+        
+        .expertise-card > * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .expertise-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 2px solid rgba(59, 130, 246, 0.2);
+            transition: all 0.4s ease;
+        }
+        
+        .expertise-card:hover .expertise-image {
+            transform: scale(1.05);
+            border-color: var(--primary);
+        }
+
+        .expertise-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .expertise-card h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .expertise-card p {
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--primary);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 60px;
+            width: 50%;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            transition: all 0.3s ease;
+            animation: slideInLeft 0.6s ease-out;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .timeline-item:nth-child(even) {
+            margin-left: auto;
+            animation: slideInRight 0.6s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 4px solid var(--dark);
+            box-shadow: 0 0 0 4px var(--primary);
+        }
+
+        .timeline-item:nth-child(odd)::before {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even)::before {
+            left: -10px;
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+            border-color: var(--primary);
+        }
+
+        .timeline-item h3 {
+            color: var(--primary);
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .timeline-item .company {
+            color: var(--text-muted);
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .timeline-item .period {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* Skills */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .skill-category {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+        }
+
+        .skill-category h4 {
+            color: var(--primary);
+            font-size: 1.3em;
+            margin-bottom: 20px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            padding: 8px 18px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 20px;
+            color: var(--primary);
+            font-size: 0.9em;
+            font-weight: 500;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-tag::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: var(--primary);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+            z-index: 0;
+        }
+        
+        .skill-tag span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-tag:hover {
+            color: white;
+            transform: scale(1.15) rotate(2deg);
+            border-color: var(--primary);
+            box-shadow: 0 5px 20px rgba(59, 130, 246, 0.5);
+        }
+        
+        .skill-tag:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        }
+
+        .contact-card a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: 600;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            display: inline-block;
+            max-width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card a:hover {
+            color: var(--accent);
+            transform: scale(1.05);
+        }
+        
+        .contact-card p {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        footer a:hover {
+            color: var(--accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .hero .subtitle {
+                font-size: 1.3em;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                margin-left: 40px !important;
+            }
+
+            .timeline-item::before {
+                left: -30px !important;
+            }
+
+            nav ul {
+                gap: 20px;
+            }
+
+            .expertise-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .expertise-card {
+                grid-column: span 1 !important;
+            }
+            
+            .skills-container,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            main {
+                margin-left: 0 !important;
+                padding-bottom: 100px !important;
+            }
+            
+            section {
+                padding-bottom: 80px !important;
+            }
+            
+            section#contato {
+                padding-bottom: 120px !important;
+            }
+            
+            footer {
+                margin-bottom: 80px !important;
+            }
+            
+            .sidebar-nav {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                top: auto;
+                transform: none;
+                border-radius: 20px 20px 0 0;
+                border-right: none;
+                border-top: 1px solid rgba(59, 130, 246, 0.2);
+                padding: 15px 10px;
+                width: 100% !important;
+                box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.5);
+            }
+            
+            .sidebar-nav.expanded {
+                width: 100% !important;
+            }
+            
+            .sidebar-toggle {
+                display: none;
+            }
+            
+            .sidebar-nav ul {
+                flex-direction: row;
+                justify-content: space-around;
+                gap: 5px;
+                margin: 0;
+            }
+            
+            .sidebar-nav a {
+                flex-direction: column;
+                gap: 5px;
+                padding: 8px 5px;
+                font-size: 0.7em;
+                min-width: 50px;
+            }
+            
+            .sidebar-nav a .icon {
+                font-size: 1.3em;
+            }
+            
+            .sidebar-nav a .text {
+                opacity: 1 !important;
+                width: auto !important;
+                font-size: 0.65em;
+                line-height: 1.2;
+            }
+        }
+
+        /* Scroll Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg"></div>
+    <div class="particles" id="particles"></div>
+
+    <nav class="sidebar-nav" id="sidebarNav">
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu">
+            <span class="sidebar-toggle-icon">☰</span>
+        </button>
+        <ul>
+            <li><a href="#sobre" class="active"><span class="icon">👤</span><span class="text">Sobre</span></a></li>
+            <li><a href="#expertise"><span class="icon">⚡</span><span class="text">Expertise</span></a></li>
+            <li><a href="#experiencia"><span class="icon">💼</span><span class="text">Experiência</span></a></li>
+            <li><a href="#educacao"><span class="icon">🎓</span><span class="text">Educação</span></a></li>
+            <li><a href="#habilidades"><span class="icon">🛠️</span><span class="text">Habilidades</span></a></li>
+            <li><a href="#contato"><span class="icon">📧</span><span class="text">Contato</span></a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Cassio Girard</h1>
+                <p class="subtitle">Especialista em Inovação Tecnológica com foco em P&D e Protótipos</p>
+                <p style="color: var(--text-muted); font-size: 1.1em; margin-bottom: 20px;">Rio Grande do Sul, Brasil</p>
+                <div class="tags">
+                    <span class="tag">🤖 RPA</span>
+                    <span class="tag">⚙️ Automações</span>
+                    <span class="tag">🧠 Inteligência Artificial</span>
+                    <span class="tag">🔬 P&D</span>
+                    <span class="tag">☁️ Cloud</span>
+                </div>
+                <div class="contact-links">
+                    <a href="https://www.linkedin.com/in/cassio-girard/" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><span>LinkedIn</span></a>
+                    <a href="mailto:cassiodacostagirard@gmail.com?subject=Contato%20via%20Currículo%20Virtual" class="btn btn-outline"><span>Email</span></a>
+                    <a href="https://wa.me/5551994625167" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><span>WhatsApp</span></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="sobre">
+            <div class="container">
+                <h2 class="section-title">Sobre</h2>
+                <p class="section-subtitle">
+                    Transformando processos manuais em soluções automatizadas inteligentes
+                </p>
+                <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                    <p style="font-size: 1.2em; line-height: 1.8; color: var(--text-muted);">
+                        Atuo como <strong style="color: var(--primary);">Especialista em Inovação Tecnológica no Grupo Apisul</strong>, 
+                        integrando o núcleo de inovação para explorar e validar tecnologias emergentes. Minha missão é impulsionar 
+                        a <strong style="color: var(--primary);">transformação digital</strong> por meio de pesquisa aplicada, 
+                        desenvolvimento de provas de conceito (PoCs) e <strong style="color: var(--primary);">prototipagem ágil de soluções</strong>. 
+                        Trabalho para identificar e adaptar ferramentas e arquiteturas que oferecem valor estratégico ao negócio.
+                    </p>
+                    <p style="font-size: 1.1em; line-height: 1.8; color: var(--text-muted); margin-top: 20px;">
+                        Com mais de um ano e meio de experiência em <strong style="color: var(--primary);">automação de processos</strong> e 
+                        desenvolvimento de <strong style="color: var(--primary);">RPA</strong>, contribuo para a integração de sistemas, 
+                        monitoramento de desempenho e implementação de soluções escaláveis utilizando ferramentas como Python, Selenium e Docker. 
+                        Meu objetivo é combinar inovação tecnológica com resultados práticos para fortalecer a eficiência organizacional.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="expertise">
+            <div class="container">
+                <h2 class="section-title">Áreas de Expertise</h2>
+                <p class="section-subtitle">Soluções completas em automação e inteligência artificial</p>
+                
+                <div class="expertise-grid">
+                    <div class="expertise-card">
+                        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&q=80" alt="Robotic Process Automation" class="expertise-image">
+                        <h3>RPA - Robotic Process Automation</h3>
+                        <p>
+                            Desenvolvimento de automações focadas em integração de sistemas via APIs, tratamento de dados em bancos SQL 
+                            e monitoramento de desempenho. Levantamento de escopo e definição de requisitos para automação de processos 
+                            em sistemas legados, ERPs e CRMs utilizando Python, Selenium e Power Automate.
+                        </p>
+                    </div>
+
+                    <div class="expertise-card">
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80" alt="P&D e Prototipagem" class="expertise-image">
+                        <h3>P&D e Prototipagem</h3>
+                        <p>
+                            Pesquisa e desenvolvimento (P&D) com exploração de novas tecnologias, frameworks e padrões arquiteturais. 
+                            Desenvolvimento de provas de conceito (PoCs) e prototipagem ágil de MVPs para validar rapidamente 
+                            funcionalidades e integrações. Testes e benchmarkings técnicos para escolha de tecnologias adequadas.
+                        </p>
+                    </div>
+
+                    <div class="expertise-card">
+                        <img src="https://images.unsplash.com/photo-1555255707-c07966088b7b?w=800&q=80" alt="Inteligência Artificial" class="expertise-image">
+                        <h3>Inteligência Artificial & Machine Learning</h3>
+                        <p>
+                            Especialização em aprendizado de máquina, inteligência artificial e processamento de linguagem natural (PLN). 
+                            Integração de OpenAI API e desenvolvimento de soluções de IA para análise de dados e tomada de decisões automatizadas. 
+                            Curso Superior de Tecnologia em Inteligência Artificial e Machine Learning.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experiencia">
+            <div class="container">
+                <h2 class="section-title">Experiência Profissional</h2>
+                <p class="section-subtitle">Trajetória em automações e transformação digital</p>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h3>Especialista em Inovação Tecnológica | P&D | Prototipagem & Arquitetura de Soluções</h3>
+                        <div class="company">Grupo Apisul</div>
+                        <div class="period">maio de 2025 - Presente (7 meses)</div>
+                        <p>
+                            Atuação no núcleo de inovação da Apisul, com foco técnico em pesquisa, experimentação e validação de tecnologias emergentes.
+                        </p>
+                        <ul style="margin-top: 15px; padding-left: 20px; color: var(--text-muted);">
+                            <li>Pesquisa e desenvolvimento (P&D): exploração de novas tecnologias, frameworks, linguagens e padrões arquiteturais aplicáveis ao negócio</li>
+                            <li>Provas de Conceito (PoCs): desenvolvimento de soluções para validar hipóteses técnicas e de negócio</li>
+                            <li>Testes e benchmarkings técnicos: análise comparativa entre stacks, ferramentas e serviços</li>
+                            <li>Prototipagem ágil de MVPs: construção de protótipos funcionais para validar rapidamente funcionalidades e integrações</li>
+                            <li>Adoção de cloud e tecnologias modernas: Kubernetes, Docker, Redis, OpenAI API, FastAPI, MongoDB, PostgreSQL</li>
+                        </ul>
+                        <p style="margin-top: 15px; color: var(--primary); font-weight: 600;">Stack: Python, FastAPI, Node.js, JavaScript, Redis, PostgreSQL, MongoDB, OpenAI API, AWS (ECR, S3, EC2, Lambda), Kubernetes, Docker, Git, Linux</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h3>Desenvolvedor de RPA</h3>
+                        <div class="company">Grupo Apisul</div>
+                        <div class="period">outubro de 2023 - Presente (2 anos 2 meses)</div>
+                        <p>
+                            Levantamento de escopo e definição de requisitos para automação de processos em sistemas legados, ERPs e CRMs.
+                        </p>
+                        <ul style="margin-top: 15px; padding-left: 20px; color: var(--text-muted);">
+                            <li>Desenvolvimento de automações focadas em integração de sistemas via APIs, tratamento de dados em bancos SQL</li>
+                            <li>Monitoramento de desempenho por meio de métricas de execução com ferramentas como Grafana</li>
+                            <li>Criação de soluções de automação para coleta de informações e geração de logs</li>
+                            <li>Utilização de Docker para implementação de ambientes padronizados e escaláveis</li>
+                            <li>Aplicação de metodologias ágeis (Scrum) e versionamento de código no Azure DevOps</li>
+                        </ul>
+                        <p style="margin-top: 15px; color: var(--primary); font-weight: 600;">Tecnologias: Python, Selenium, Power Automate, Docker, Grafana, Azure DevOps</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h3>Analista BI</h3>
+                        <div class="company">Grupo Apisul</div>
+                        <div class="period">dezembro de 2022 - outubro de 2023 (11 meses)</div>
+                        <p>
+                            Criação de dashboards e indicadores para auxiliar nas tomadas de decisões estratégicas.
+                        </p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h3>Supervisor de Operações</h3>
+                        <div class="company">Grupo Apisul</div>
+                        <div class="period">fevereiro de 2019 - dezembro de 2022 (3 anos 11 meses)</div>
+                        <p>
+                            Supervisão da central de monitoramento, realizando auditorias, orientações e treinamentos, gestão geral do efetivo. 
+                            Suporte às necessidades e solicitações do cliente, bem como elaboração de documentos e relatórios.
+                        </p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h3>Operador de Monitoramento</h3>
+                        <div class="company">Grupo Apisul</div>
+                        <div class="period">maio de 2018 - fevereiro de 2019 (10 meses)</div>
+                        <p>
+                            Operação e monitoramento de sistemas e processos operacionais.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="educacao">
+            <div class="container">
+                <h2 class="section-title">Formação Acadêmica</h2>
+                <p class="section-subtitle">Educação e qualificações</p>
+                
+                <div class="expertise-grid" style="max-width: 800px; margin: 0 auto;">
+                    <div class="expertise-card" style="grid-column: 1 / -1;">
+                        <div class="expertise-icon">🎓</div>
+                        <h3>Curso Superior de Tecnologia (CST) - Inteligência Artificial e Machine Learning</h3>
+                        <p style="color: var(--primary); font-weight: 600; margin: 15px 0 10px 0;">IERGS/UNIASSELVI</p>
+                        <p style="color: var(--primary); font-weight: 600; margin-bottom: 15px;">outubro de 2025 - maio de 2028</p>
+                        <p style="color: var(--text-muted);">
+                            Formação técnica especializada em Inteligência Artificial e Machine Learning, 
+                            com foco em desenvolvimento de soluções inovadoras e aplicação prática de 
+                            tecnologias de IA em cenários reais de negócio.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="habilidades">
+            <div class="container">
+                <h2 class="section-title">Habilidades Técnicas</h2>
+                <p class="section-subtitle">Tecnologias e ferramentas que domino</p>
+                
+                <div class="skills-container">
+                    <div class="skill-category">
+                        <h4>🤖 RPA & Automação</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag"><span>Python</span></span>
+                            <span class="skill-tag"><span>Selenium</span></span>
+                            <span class="skill-tag"><span>Power Automate</span></span>
+                            <span class="skill-tag"><span>APIs REST</span></span>
+                            <span class="skill-tag"><span>Grafana</span></span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>🧠 IA & Machine Learning</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag"><span>Machine Learning</span></span>
+                            <span class="skill-tag"><span>Inteligência Artificial</span></span>
+                            <span class="skill-tag"><span>OpenAI API</span></span>
+                            <span class="skill-tag"><span>NLP (PLN)</span></span>
+                            <span class="skill-tag"><span>Processamento de Linguagem Natural</span></span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>⚙️ Desenvolvimento</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag"><span>Python</span></span>
+                            <span class="skill-tag"><span>FastAPI</span></span>
+                            <span class="skill-tag"><span>Node.js</span></span>
+                            <span class="skill-tag"><span>JavaScript</span></span>
+                            <span class="skill-tag"><span>PostgreSQL</span></span>
+                            <span class="skill-tag"><span>MongoDB</span></span>
+                            <span class="skill-tag"><span>Redis</span></span>
+                            <span class="skill-tag"><span>Git</span></span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>☁️ Cloud & DevOps</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag"><span>AWS</span></span>
+                            <span class="skill-tag"><span>ECR</span></span>
+                            <span class="skill-tag"><span>S3</span></span>
+                            <span class="skill-tag"><span>EC2</span></span>
+                            <span class="skill-tag"><span>Lambda</span></span>
+                            <span class="skill-tag"><span>Kubernetes</span></span>
+                            <span class="skill-tag"><span>Docker</span></span>
+                            <span class="skill-tag"><span>Azure DevOps</span></span>
+                            <span class="skill-tag"><span>Linux</span></span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>📊 Metodologias & Ferramentas</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag"><span>Scrum</span></span>
+                            <span class="skill-tag"><span>P&D</span></span>
+                            <span class="skill-tag"><span>PoC</span></span>
+                            <span class="skill-tag"><span>MVP</span></span>
+                            <span class="skill-tag"><span>BI</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato">
+            <div class="container">
+                <h2 class="section-title">Entre em Contato</h2>
+                <p class="section-subtitle">Vamos conversar sobre automações e inovação</p>
+                
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <h3 style="color: var(--primary); margin-bottom: 15px;">📧 Email</h3>
+                        <a href="mailto:cassiodacostagirard@gmail.com?subject=Contato%20via%20Currículo%20Virtual" style="word-break: break-all;">cassiodacostagirard@gmail.com</a>
+                    </div>
+                    <div class="contact-card">
+                        <h3 style="color: var(--primary); margin-bottom: 15px;">📱 WhatsApp</h3>
+                        <a href="https://wa.me/5551994625167" target="_blank" rel="noopener noreferrer">(51) 99462-5167</a>
+                    </div>
+                    <div class="contact-card">
+                        <h3 style="color: var(--primary); margin-bottom: 15px;">💼 LinkedIn</h3>
+                        <a href="https://www.linkedin.com/in/cassio-girard/" target="_blank" rel="noopener noreferrer">linkedin.com/in/cassio-girard/</a>
+                    </div>
+                    <div class="contact-card">
+                        <h3 style="color: var(--primary); margin-bottom: 15px;">📍 Localização</h3>
+                        <p style="color: var(--text-muted);">Rio Grande do Sul, Brasil</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Cassio Girard. Todos os direitos reservados.</p>
+            <p style="margin-top: 10px;">
+                <a href="https://www.linkedin.com/in/cassio-girard/" target="_blank" rel="noopener noreferrer">LinkedIn</a> | 
+                <a href="mailto:cassiodacostagirard@gmail.com?subject=Contato%20via%20Currículo%20Virtual">Email</a> | 
+                <a href="https://wa.me/5551994625167" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Create animated particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Uma vez visível, permanece visível
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Mostrar primeira seção ao carregar
+        window.addEventListener('load', () => {
+            createParticles();
+            const firstSection = document.querySelector('section');
+            if (firstSection) {
+                firstSection.classList.add('visible');
+            }
+        });
+
+        // Verificar seções visíveis ao carregar
+        window.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+                if (isVisible) {
+                    section.classList.add('visible');
+                }
+            });
+            
+            // Sidebar toggle functionality
+            const sidebarNav = document.getElementById('sidebarNav');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            
+            if (sidebarToggle) {
+                sidebarToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    sidebarNav.classList.toggle('expanded');
+                });
+            }
+            
+            // Expand sidebar on hover when collapsed (optional)
+            if (sidebarNav) {
+                sidebarNav.addEventListener('mouseenter', () => {
+                    if (!sidebarNav.classList.contains('expanded')) {
+                        sidebarNav.classList.add('expanded');
+                    }
+                });
+            }
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('.sidebar-nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const target = document.querySelector(targetId);
+                if (target) {
+                    // Marcar a seção como visível ANTES do scroll
+                    target.classList.add('visible');
+                    
+                    // Atualizar menu ativo
+                    document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Fazer o scroll suave
+                    const scrollToTarget = () => {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    };
+                    
+                    // Pequeno delay para garantir que a classe foi aplicada
+                    requestAnimationFrame(() => {
+                        scrollToTarget();
+                        // Garantir visibilidade após scroll
+                        setTimeout(() => {
+                            target.classList.add('visible');
+                        }, 500);
+                    });
+                }
+            });
+        });
+        
+        // Update active menu item on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.sidebar-nav a[href^="#"]');
+        
+        function updateActiveNav() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', updateActiveNav);
+        
+        // Parallax effect for sections
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('section[data-parallax]');
+            
+            parallaxElements.forEach((element, index) => {
+                const speed = 0.5 + (index * 0.1);
+                const yPos = -(scrolled * speed);
+                element.style.transform = `translateY(${yPos}px)`;
+            });
+        });
+        
+        // Add parallax attribute to sections
+        document.querySelectorAll('section').forEach((section, index) => {
+            if (index % 2 === 0) {
+                section.setAttribute('data-parallax', 'true');
+            }
+        });
+    </script>
+</body>
+</html>
